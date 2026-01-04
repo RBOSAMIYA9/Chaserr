@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chasr Outcome Modal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "primary-content": "#0a2e16", // Dark green text for contrast on primary
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                        "surface-light": "#f3f4f6",
+                        "surface-dark": "#1e1e1e",
+                        "border-light": "#e5e7eb",
+                        "border-dark": "#333333",
+                        "text-main-light": "#111827",
+                        "text-main-dark": "#f9fafb",
+                        "text-sub-light": "#6b7280",
+                        "text-sub-dark": "#9ca3af",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem", // rounded-md
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }.transition-height {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px #1e1e1e inset !important;
+            -webkit-text-fill-color: white !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        .light input:-webkit-autofill,
+        .light input:-webkit-autofill:hover, 
+        .light input:-webkit-autofill:focus, 
+        .light input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+            -webkit-text-fill-color: black !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-100 dark:bg-black font-display text-text-main-light dark:text-text-main-dark overflow-hidden h-screen w-full flex items-center justify-center">
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity"></div>
+<div class="fixed bottom-0 sm:relative sm:bottom-auto w-full sm:max-w-[480px] sm:w-[480px] bg-background-light dark:bg-background-dark sm:rounded-2xl rounded-t-2xl shadow-2xl z-50 flex flex-col max-h-[90vh] sm:max-h-[85vh] transition-transform duration-300 transform translate-y-0">
+<div class="flex sm:hidden w-full justify-center pt-3 pb-1">
+<div class="h-1.5 w-12 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<div class="flex items-center justify-between px-6 py-4 border-b border-border-light dark:border-border-dark shrink-0">
+<h2 class="text-xl font-bold tracking-tight text-text-main-light dark:text-text-main-dark">What happened?</h2>
+<button aria-label="Close" class="p-2 -mr-2 text-text-sub-light dark:text-text-sub-dark hover:bg-surface-light dark:hover:bg-surface-dark rounded-full transition-colors">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide p-6 space-y-6">
+<div class="flex flex-col gap-3">
+<label class="group relative block cursor-pointer">
+<input checked="" class="peer sr-only" name="outcome" type="radio" value="rescheduled"/>
+<div class="flex items-center p-3 sm:p-4 rounded-xl border-2 border-transparent bg-surface-light dark:bg-surface-dark transition-all peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:shadow-sm">
+<div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-background-light dark:bg-background-dark text-text-sub-light dark:text-text-sub-dark mr-4 transition-colors group-hover:bg-gray-200 dark:group-hover:bg-gray-700 peer-checked:bg-primary/20 peer-checked:text-primary-content">
+<span class="material-symbols-outlined">event_repeat</span>
+</div>
+<div class="flex-1">
+<h3 class="font-semibold text-text-main-light dark:text-text-main-dark">Rescheduled</h3>
+<p class="text-xs sm:text-sm text-text-sub-light dark:text-text-sub-dark">Set a new time for follow-up</p>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-text-sub-light dark:border-text-sub-dark flex items-center justify-center peer-checked:border-primary peer-checked:bg-transparent">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+<label class="group relative block cursor-pointer">
+<input class="peer sr-only" name="outcome" type="radio" value="done"/>
+<div class="flex items-center p-3 sm:p-4 rounded-xl border-2 border-transparent bg-surface-light dark:bg-surface-dark transition-all peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:shadow-sm">
+<div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-background-light dark:bg-background-dark text-text-sub-light dark:text-text-sub-dark mr-4 transition-colors group-hover:bg-gray-200 dark:group-hover:bg-gray-700 peer-checked:bg-primary/20 peer-checked:text-primary-content">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex-1">
+<h3 class="font-semibold text-text-main-light dark:text-text-main-dark">Done</h3>
+<p class="text-xs sm:text-sm text-text-sub-light dark:text-text-sub-dark">Mark task as completed</p>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-text-sub-light dark:border-text-sub-dark flex items-center justify-center peer-checked:border-primary peer-checked:bg-transparent">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+<label class="group relative block cursor-pointer">
+<input class="peer sr-only" name="outcome" type="radio" value="no-response"/>
+<div class="flex items-center p-3 sm:p-4 rounded-xl border-2 border-transparent bg-surface-light dark:bg-surface-dark transition-all peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:shadow-sm">
+<div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-background-light dark:bg-background-dark text-text-sub-light dark:text-text-sub-dark mr-4 transition-colors group-hover:bg-gray-200 dark:group-hover:bg-gray-700 peer-checked:bg-primary/20 peer-checked:text-primary-content">
+<span class="material-symbols-outlined">phone_missed</span>
+</div>
+<div class="flex-1">
+<h3 class="font-semibold text-text-main-light dark:text-text-main-dark">No Response</h3>
+<p class="text-xs sm:text-sm text-text-sub-light dark:text-text-sub-dark">Client didn't answer</p>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-text-sub-light dark:border-text-sub-dark flex items-center justify-center peer-checked:border-primary peer-checked:bg-transparent">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+</div>
+<div class="space-y-6 animate-fade-in pt-2" id="flow-rescheduled">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-sub-light dark:text-text-sub-dark">New Date &amp; Time</label>
+<div class="relative">
+<input class="w-full h-12 px-4 py-3 bg-background-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-text-main-light dark:text-text-main-dark focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow" placeholder="Select date" type="datetime-local"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-sub-light dark:text-text-sub-dark">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block text-sm font-medium text-text-sub-light dark:text-text-sub-dark">Reason</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full text-sm font-medium bg-primary/20 text-primary-content border border-primary/30 transition-colors">
+                            Asked to call later
+                        </button>
+<button class="px-4 py-2 rounded-full text-sm font-medium bg-surface-light dark:bg-surface-dark text-text-main-light dark:text-text-main-dark border border-transparent hover:border-border-light dark:hover:border-border-dark transition-colors">
+                            Busy right now
+                        </button>
+<button class="px-4 py-2 rounded-full text-sm font-medium bg-surface-light dark:bg-surface-dark text-text-main-light dark:text-text-main-dark border border-transparent hover:border-border-light dark:hover:border-border-dark transition-colors">
+                            Waiting for confirmation
+                        </button>
+<button class="px-4 py-2 rounded-full text-sm font-medium bg-surface-light dark:bg-surface-dark text-text-main-light dark:text-text-main-dark border border-transparent hover:border-border-light dark:hover:border-border-dark transition-colors">
+                            Meeting postponed
+                        </button>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between">
+<label class="block text-sm font-medium text-text-sub-light dark:text-text-sub-dark">Note</label>
+<span class="text-xs text-text-sub-light dark:text-text-sub-dark">0/140</span>
+</div>
+<textarea class="w-full p-3 bg-background-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-text-main-light dark:text-text-main-dark focus:ring-2 focus:ring-primary focus:border-transparent outline-none resize-none h-24 text-base" placeholder="Add additional details..."></textarea>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark rounded-b-2xl shrink-0 space-y-3">
+<button class="w-full h-12 flex items-center justify-center rounded-lg bg-primary text-primary-content font-bold text-base hover:bg-opacity-90 active:scale-[0.99] transition-all shadow-sm">
+                Update Follow-up
+            </button>
+</div>
+</div>
+
+</body></html>

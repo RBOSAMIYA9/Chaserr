@@ -13,7 +13,6 @@ export interface FollowUp {
   status: FollowUpStatus;
   priority: boolean;
   created_at: string;
-  deal_value?: number;
   stage?: string;
 }
 

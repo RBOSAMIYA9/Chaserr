@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign-out Confirmation</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<!-- App Background Content (Simulated Profile Page) -->
+<!-- Used to demonstrate the modal context. Visuals are dimmed/blurred by the overlay. -->
+<div aria-hidden="true" class="relative w-full h-screen flex flex-col bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-4 py-3 bg-background-light dark:bg-background-dark sticky top-0 z-10">
+<div class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-gray-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</div>
+<h1 class="text-lg font-bold text-gray-900 dark:text-white tracking-tight">Profile</h1>
+<div class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-gray-900 dark:text-white" style="font-size: 24px;">settings</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-4 pb-20">
+<!-- User Info Card -->
+<div class="mt-6 flex flex-col items-center">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-600 mb-4 flex items-center justify-center overflow-hidden shadow-inner relative">
+<!-- Abstract avatar gradient -->
+<div class="absolute inset-0 bg-gradient-to-br from-[#0df259]/20 to-blue-500/20" data-alt="User profile avatar placeholder with abstract gradient"></div>
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-5xl relative z-10">person</span>
+</div>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Alex Morgan</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">alex.morgan@chasr.app</p>
+<button class="mt-4 px-4 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Edit Profile
+                </button>
+</div>
+<!-- Settings List -->
+<div class="mt-10 space-y-2">
+<!-- Group 1 -->
+<div class="bg-white dark:bg-white/5 rounded-2xl overflow-hidden shadow-sm">
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">person_outline</span>
+<span class="text-base font-medium text-gray-900 dark:text-white">Personal Information</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-xl">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">lock_outline</span>
+<span class="text-base font-medium text-gray-900 dark:text-white">Security</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-xl">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">notifications_none</span>
+<span class="text-base font-medium text-gray-900 dark:text-white">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-xl">chevron_right</span>
+</div>
+</div>
+<!-- Group 2 -->
+<div class="bg-white dark:bg-white/5 rounded-2xl overflow-hidden shadow-sm mt-4">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">help_outline</span>
+<span class="text-base font-medium text-gray-900 dark:text-white">Help &amp; Support</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-xl">chevron_right</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay Backdrop -->
+<!-- This creates the dimmed effect and traps visual focus -->
+<div class="fixed inset-0 bg-[#0d1c12]/60 dark:bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
+<!-- Modal Container -->
+<!-- Responsive behavior: Bottom sheet on mobile, centered card on tablet/desktop -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed z-50 left-0 bottom-0 w-full md:top-1/2 md:left-1/2 md:bottom-auto md:w-[400px] md:h-auto md:-translate-x-1/2 md:-translate-y-1/2 shadow-2xl transition-transform duration-300 ease-out transform translate-y-0" role="dialog">
+<div class="bg-background-light dark:bg-[#1a2e22] rounded-t-3xl md:rounded-3xl flex flex-col w-full relative overflow-hidden">
+<!-- Mobile Handle -->
+<div aria-hidden="true" class="md:hidden w-full flex justify-center pt-3 pb-1">
+<div class="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600/50"></div>
+</div>
+<!-- Content -->
+<div class="px-6 pb-8 pt-4 md:pt-8 flex flex-col items-center text-center">
+<!-- Icon -->
+<div class="w-14 h-14 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-red-500 dark:text-red-400" style="font-size: 28px;">logout</span>
+</div>
+<!-- Headlines -->
+<h2 class="text-2xl font-bold text-[#0d1c12] dark:text-white tracking-tight mb-2" id="modal-title">
+                    Sign Out?
+                </h2>
+<!-- Body Text -->
+<p class="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-xs mx-auto">
+                    Are you sure you want to leave? You will need to log in again to access your account.
+                </p>
+<!-- Action Buttons -->
+<div class="w-full mt-8 flex flex-col gap-3">
+<!-- Primary Button: Cancel (Encouraging user to stay) -->
+<!-- Using theme primary color for positive reinforcement of staying logged in -->
+<button class="w-full h-12 rounded-xl bg-primary hover:bg-[#0bc44d] active:scale-[0.98] transition-all flex items-center justify-center font-bold text-[#0d1c12] text-base tracking-wide shadow-sm">
+                        Cancel
+                    </button>
+<!-- Secondary Button: Sign Out (Neutral/Destructive) -->
+<!-- Using subtle styling to reduce accidental clicks -->
+<button class="w-full h-12 rounded-xl bg-transparent border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-white/5 active:scale-[0.98] transition-all flex items-center justify-center font-semibold text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 text-base">
+                        Sign Out
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

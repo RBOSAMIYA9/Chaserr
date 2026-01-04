@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chasr - Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0df259",
+            "background-light": "#f5f8f6",
+            "background-dark": "#102216",
+            "surface-light": "#ffffff",
+            "surface-dark": "#1A2E22",
+            "text-primary-light": "#111827",
+            "text-primary-dark": "#f9fafb",
+            "text-secondary-light": "#4b5563",
+            "text-secondary-dark": "#9ca3af",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"],
+            "sans": ["Inter", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+          boxShadow: {
+            'glow': '0 0 20px -5px rgba(13, 242, 89, 0.3)',
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Subtle gradient mask for the hero background */
+    .mask-gradient-b {
+      mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-x-hidden transition-colors duration-300">
+<div class="relative flex h-screen min-h-[600px] w-full flex-col items-center justify-between overflow-hidden">
+<!-- Abstract Background Texture -->
+<div class="absolute inset-x-0 top-0 h-[45vh] w-full z-0 pointer-events-none mask-gradient-b opacity-40 dark:opacity-20">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract subtle geometric green and grey patterns fading into white" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdNQA1Zhz9uZYV_wy4O0x88Oms1gyqJGo80n4jPnff5nQKiIaPP7nBeZWRLodvvToKkj3BuZOvRW3-L30_4KcfN1q2PtlgzNDnR3bNd_8NrCdgd_6Flpi-nVQ1H7hw4Y1KyeMcrmceBp1GMZ3xJs5Q2pKfm3dCQPAAQxevCgmWzFavvrvobqH9P1-iuvbKR41x76oD3rMBFzMGn6NvURAMx4jbBftZ2VC_4mSxA30A_wA3dkjjqOluJRBa74Bt7Xqmb2t4JW-2NJU');">
+</div>
+</div>
+<!-- Top Section: Logo & Brand -->
+<div class="relative z-10 flex flex-1 w-full flex-col items-center justify-center pt-12 px-6">
+<!-- Brand Logo Mark -->
+<div class="mb-8 relative group">
+<div class="absolute -inset-1 bg-primary rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative h-24 w-24 bg-surface-light dark:bg-surface-dark rounded-2xl border border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-primary/10"></div>
+<span class="material-symbols-outlined text-5xl text-primary transform -rotate-12" style="font-size: 48px;">bolt</span>
+</div>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col items-center max-w-sm text-center">
+<!-- App Name -->
+<h2 class="text-primary font-bold tracking-widest uppercase text-xs mb-4">Chasr</h2>
+<!-- Headline -->
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] mb-4">
+          Never miss a <br class="hidden xs:block"/> follow-up
+        </h1>
+<!-- Subtext -->
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-lg font-normal leading-relaxed px-2">
+          Sign in to save your follow-ups securely and access them across devices.
+        </p>
+</div>
+</div>
+<!-- Bottom Section: Actions & Legal -->
+<div class="relative z-10 w-full flex flex-col items-center justify-end pb-10 px-6 gap-6 max-w-md mx-auto">
+<!-- Primary CTA: Google Button -->
+<!-- Following "Serious, Trustworthy" vibe: Clean white button with border -->
+<button class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-surface-light dark:bg-white h-14 px-6 border border-slate-200 dark:border-transparent shadow-sm hover:shadow-md hover:bg-slate-50 transition-all duration-200 group">
+<!-- Google Logo Placeholder using Material Symbol as requested in constraints, but styled appropriately -->
+<!-- In a real prod environment, this would be an SVG asset. Here we use a symbol to comply with strict no-external-svg constraints if implied, but we can style a container to look like branding. -->
+<div class="flex items-center justify-center">
+<!-- Using a generic account circle to represent identity provider -->
+<span class="material-symbols-outlined text-slate-800 text-[24px]">account_circle</span>
+</div>
+<span class="text-slate-800 font-bold text-base tracking-wide">Continue with Google</span>
+</button>
+<!-- Legal / Footer -->
+<div class="text-center">
+<p class="text-xs text-slate-400 dark:text-slate-500 leading-normal max-w-xs mx-auto">
+          By continuing, you agree to our 
+          <a class="text-slate-500 dark:text-slate-400 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-primary dark:hover:text-primary transition-colors" href="#">Terms of Service</a> 
+          and 
+          <a class="text-slate-500 dark:text-slate-400 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-primary dark:hover:text-primary transition-colors" href="#">Privacy Policy</a>.
+        </p>
+</div>
+</div>
+</div>
+</body></html>
