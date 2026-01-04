@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Chasr Follow-up Manager",
+  "description": "A robust follow-up management application to track leads, clients, and actions with Supabase integration and Google authentication.",
+  "requestFramePermissions": []
+}
