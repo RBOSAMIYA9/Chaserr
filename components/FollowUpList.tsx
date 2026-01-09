@@ -23,7 +23,14 @@ const FollowUpList: React.FC<FollowUpListProps> = ({ followUps, onSelect, onOutc
                 {followUps.map(fu => (
                     <div
                         key={fu.id}
+                        role="button"
+                        tabIndex={0}
                         onClick={() => onSelect(fu)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                onSelect(fu);
+                            }
+                        }}
                         className={`flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-2xl border-l-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer ${fu.status === 'completed' ? 'border-l-slate-300' :
                             new Date(fu.date) < new Date() ? 'border-l-red-500' : 'border-l-primary'
                             }`}

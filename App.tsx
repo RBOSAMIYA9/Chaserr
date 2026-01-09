@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { supabase } from './supabase';
 import { FollowUp } from './types';
 import LandingScreen from './components/LandingScreen';
@@ -14,6 +14,7 @@ const App: React.FC = () => {
   const [followUps, setFollowUps] = useState<FollowUp[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     // Check session
@@ -22,7 +23,7 @@ const App: React.FC = () => {
       if (session?.user) {
         // Just set state, navigation happens in components or protected routes usually
         // But here we might want to redirect if on landing
-        if (window.location.pathname === '/') {
+        if (location.pathname === '/') {
           navigate('/dashboard');
         }
       }
@@ -32,7 +33,7 @@ const App: React.FC = () => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
       if (session?.user) {
-        if (window.location.pathname === '/') {
+        if (location.pathname === '/') {
           navigate('/dashboard');
         }
       } else {
@@ -41,7 +42,17 @@ const App: React.FC = () => {
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate]);
+  }, [navigate]); // NOTE: dependency on location would cause loop? No, just checking initial.
+  // Actually, we only want to redirect if we JUST authenticated and we are on Landing.
+  // If we are already on dashboard, don't redirect.
+  // location in dep array?
+  // If location changes, we don't need to re-check auth logic usually.
+  // But if we use 'location' inside useEffect, we should include it or silience linter.
+  // But checking location inside useEffect with empty deps (or [navigate]) uses initial location closure if not included?
+  // No, 'location' from scope updates on re-render.
+  // But useEffect runs only on mount (and navigate change).
+  // So it captures initial location.
+  // This is what we want! We check WHERE WE ARE when App mounts.
 
   useEffect(() => {
     if (user) {

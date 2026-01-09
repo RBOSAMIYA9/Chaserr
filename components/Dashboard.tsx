@@ -119,6 +119,7 @@ const Dashboard: React.FC<DashboardProps> = ({ followUps, onAdd, onSelect, onSet
       {followUps.length > 0 && (
         <button
           onClick={onAdd}
+          aria-label="Add Follow-up"
           className="fixed bottom-8 right-6 w-14 h-14 bg-primary rounded-full shadow-glow flex items-center justify-center text-slate-900 active:scale-95 transition-all z-40"
         >
           <span className="material-symbols-outlined text-3xl font-bold">add</span>

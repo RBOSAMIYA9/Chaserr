@@ -19,7 +19,7 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
   const handleSave = async () => {
     if (!title) return;
     setIsSubmitting(true);
-    
+
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return;
 
@@ -46,8 +46,8 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
       <header className="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md flex items-center justify-between px-4 py-4 pt-12">
         <button onClick={onBack} className="text-slate-500 font-medium px-2">Cancel</button>
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">New Follow-up</h2>
-        <button 
-          onClick={handleSave} 
+        <button
+          onClick={handleSave}
           disabled={!title || isSubmitting}
           className="text-primary font-bold px-2 disabled:opacity-50"
         >
@@ -60,8 +60,9 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
 
         <div className="space-y-6">
           <div className="space-y-2">
-            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Title <span className="text-primary">*</span></label>
-            <input 
+            <label htmlFor="title" className="text-sm font-bold text-slate-700 dark:text-slate-300">Title <span className="text-primary">*</span></label>
+            <input
+              id="title"
               value={title}
               onChange={e => setTitle(e.target.value)}
               placeholder="e.g., Q3 Sales Review"
@@ -70,10 +71,11 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Contact (Optional)</label>
+            <label htmlFor="contact" className="text-sm font-bold text-slate-700 dark:text-slate-300">Contact (Optional)</label>
             <div className="relative">
               <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">person</span>
-              <input 
+              <input
+                id="contact"
                 value={contact}
                 onChange={e => setContact(e.target.value)}
                 placeholder="Person or Company name"
@@ -83,8 +85,9 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Follow-up Date</label>
-            <input 
+            <label htmlFor="date" className="text-sm font-bold text-slate-700 dark:text-slate-300">Follow-up Date</label>
+            <input
+              id="date"
               type="datetime-local"
               value={date}
               onChange={e => setDate(e.target.value)}
@@ -99,9 +102,8 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
                 <button
                   key={m}
                   onClick={() => setMethod(m)}
-                  className={`flex-1 py-3 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition-all ${
-                    method === m ? 'bg-primary text-slate-900 shadow-sm' : 'text-slate-500'
-                  }`}
+                  className={`flex-1 py-3 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition-all ${method === m ? 'bg-primary text-slate-900 shadow-sm' : 'text-slate-500'
+                    }`}
                 >
                   <span className="material-symbols-outlined text-sm">
                     {m === 'call' ? 'call' : m === 'whatsapp' ? 'chat' : 'mail'}
@@ -114,7 +116,7 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
 
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Notes (Optional)</label>
-            <textarea 
+            <textarea
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="Add details here..."
@@ -126,7 +128,7 @@ const AddFollowUp: React.FC<AddFollowUpProps> = ({ onBack, onSave }) => {
       </main>
 
       <div className="fixed bottom-0 left-0 right-0 p-5 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 max-w-md mx-auto">
-        <button 
+        <button
           onClick={handleSave}
           disabled={!title || isSubmitting}
           className="w-full h-14 bg-primary text-slate-900 font-bold text-lg rounded-xl shadow-glow flex items-center justify-center active:scale-[0.98] transition-all disabled:opacity-50"
